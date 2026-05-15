@@ -1,5 +1,0 @@
-var CACHE='neurapad-v5';
-var FILES=['./','./index.html','./manifest.json'];
-self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILES)}).then(function(){return self.skipWaiting()}))});
-self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(n){return Promise.all(n.filter(function(x){return x!==CACHE}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
-self.addEventListener('fetch',function(e){var u=new URL(e.request.url);if(u.hostname!==location.hostname)return;e.respondWith(fetch(e.request).then(function(r){if(r&&r.status===200){var c=r.clone();caches.open(CACHE).then(function(ca){ca.put(e.request,c)})}return r}).catch(function(){return caches.match(e.request).then(function(c){return c||caches.match('./index.html')})}))});
